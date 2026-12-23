@@ -51,3 +51,7 @@ Developed as an academic minor project.
 **Developer:** Ayushi Nema
 
 **GitHub:** [View Repository](https://github.com/ayushi-nema717/DocumentSathi)
+## 📸 Project Screenshots
+
+### Dashboard
+![DocumentSathi Dashboard](dashboard.png)
