@@ -59,3 +59,6 @@ Developed as an academic minor project.
 ### Smart Document Scanner
 
 ![DocumentSathi Scanner](scanner.png)
+### My Documents
+
+![DocumentSathi My Documents](my-documents.png)
