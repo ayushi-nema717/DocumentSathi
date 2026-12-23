@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders | DocumentSathi</title>
+    <link rel="stylesheet" href="reminders.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <a href="index.html" class="back-link">
+                    ← Back to Dashboard
+                </a>
+
+                <h1>Expiry Reminders 🔔</h1>
+                <p>Never miss an important document expiry date.</p>
+                <button id="enableNotificationsBtn">
+    🔔 Enable Notifications
+</button>
+            </div>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            
+
+
+    <div class="summary-card">
+        <h3>Total Reminders</h3>
+        <h2 id="totalReminders">0</h2>
+    </div>
+
+    <div class="summary-card">
+        <h3>Upcoming</h3>
+        <h2 id="upcomingCount">0</h2>
+    </div>
+
+    <div class="summary-card">
+        <h3>Urgent</h3>
+        <h2 id="urgentCount">0</h2>
+    </div>
+
+    <div class="summary-card">
+        <h3>Expired</h3>
+        <h2 id="expiredCount">0</h2>
+    </div>
+
+</section>
+
+<!-- Custom Reminder Settings -->
+<section class="reminder-settings">
+
+    <h2>⚙️ Reminder Settings</h2>
+    <p>Choose when you want to receive expiry alerts.</p>
+
+    <label for="reminderDays">
+        Remind me before expiry:
+    </label>
+
+    <select id="reminderDays">
+        <option value="7">7 Days Before</option>
+        <option value="15">15 Days Before</option>
+        <option value="30" selected>30 Days Before</option>
+    </select>
+
+    <button id="saveReminderSettings">
+        Save Settings
+    </button>
+
+    <p id="settingsMessage"></p>
+
+</section>
+
+
+<!-- Day 25 - Notification History -->
+<section class="history-section">
+
+    <h2>📜 Notification History</h2>
+    <p>Check your previously received expiry alerts.</p>
+    <button id="clearHistoryBtn">
+    🗑️ Clear History
+</button>
+<input
+    type="text"
+    id="historySearch"
+    placeholder="🔍 Search notification history..."
+>
+    <div class="history-header">
+    <h2>Notification History</h2>
+    <span id="notificationCount" class="notification-count">
+        0 Notifications
+    </span>
+</div>
+
+<div id="notificationHistory">
+    <p>No notification history available yet.</p>
+</div>
+</section>
+
+
+
+
+        <!-- Reminder List -->
+        <section class="reminder-section">
+
+            <div class="section-heading">
+                <h2>Your Reminders</h2>
+
+                <select id="statusFilter">
+                    <option value="all">All Reminders</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="urgent">Urgent</option>
+                    <option value="expired">Expired</option>
+                </select>
+            </div>
+
+
+            <div class="reminder-list" id="reminderList">
+
+               <p id="emptyMessage">
+                   No reminders available yet.
+              </p>
+
+           </div>
+
+          </section>
+
+
+            <p>© 2026 DocumentSathi | Your Documents, Organized.</p>
+
+    </div>
+
+        <script src="reminders.js"></script>
+</body>
+</html>

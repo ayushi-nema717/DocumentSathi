@@ -1,0 +1,527 @@
+
+/* 1. Default spacing remove */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Body design */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fb;
+    color: #20263a;
+}
+
+/* 3. Main container */
+.page-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 25px;
+}
+
+/* 4. Header */
+.page-header {
+    margin-bottom: 28px;
+}
+
+.back-link {
+    display: inline-block;
+    color: #5b5ce2;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-content h1 {
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.header-content p {
+    color: #858da0;
+    font-size: 13px;
+}
+
+/* Add button */
+.add-button {
+    background-color: #5b5ce2;
+    color: white;
+    text-decoration: none;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.add-button:hover {
+    background-color: #4546c5;
+}
+
+/* 5. Summary cards */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.summary-card {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+}
+
+.summary-card p {
+    color: #858da0;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.summary-card h2 {
+    font-size: 26px;
+}
+
+.green-text {
+    color: #26a66a;
+}
+
+.orange-text {
+    color: #e59a35;
+}
+
+.red-text {
+    color: #e45d5d;
+}
+
+/* 6. Documents section */
+.documents-container {
+    background-color: white;
+    border: 1px solid #edf0f5;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #9299aa;
+    font-size: 12px;
+}
+
+/* 7. Search and filter */
+.filter-section {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filter-section input {
+    flex: 1;
+}
+
+.filter-section input,
+.filter-section select {
+    padding: 12px;
+    border: 1px solid #e2e6ef;
+    border-radius: 8px;
+    outline: none;
+    background-color: white;
+    font-size: 12px;
+    color: #555d70;
+    min-width: 0;
+}
+
+.filter-section input:focus,
+.filter-section select:focus {
+    border-color: #5b5ce2;
+}
+
+/* 8. Table */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    color: #9ba2b1;
+    font-size: 10px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+td {
+    padding: 17px 10px;
+    border-bottom: 1px solid #f0f2f6;
+    color: #747d90;
+    font-size: 11px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 9. Document information */
+.document-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.document-info strong {
+    display: block;
+    color: #30364a;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.document-info small {
+    color: #9ba2b1;
+    font-size: 9px;
+}
+
+/* Document icons */
+.file-icon {
+    width: 35px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.blue {
+    background-color: #e8f1ff;
+    color: #4985df;
+}
+
+.pink {
+    background-color: #ffedf1;
+    color: #dc6c8b;
+}
+
+.yellow {
+    background-color: #fff4db;
+    color: #d59a2f;
+}
+
+.green {
+    background-color: #e5f8ef;
+    color: #3aab78;
+}
+
+.purple {
+    background-color: #eeeeff;
+    color: #6667db;
+}
+
+/* 10. Status labels */
+.status {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.urgent {
+    background-color: #fff0e5;
+    color: #df833d;
+}
+
+.upcoming {
+    background-color: #fff6df;
+    color: #c99530;
+}
+
+.valid {
+    background-color: #e5f8ed;
+    color: #2c9e67;
+}
+
+.expired {
+    background-color: #ffe8e8;
+    color: #d95d5d;
+}
+
+/* 11. Edit and Delete buttons */
+.edit-btn,
+.delete-btn {
+    border: none;
+    background: none;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.edit-btn {
+    color: #5556d9;
+}
+
+.delete-btn {
+    color: #e45d5d;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    text-decoration: underline;
+}
+
+/* 12. Table note */
+.table-note {
+    color: #9ba2b1;
+    font-size: 10px;
+    margin-top: 18px;
+}
+
+/* 13. Footer */
+footer {
+    text-align: center;
+    color: #9ba2b1;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* 14. Tablet responsive */
+@media (max-width: 900px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-section {
+        flex-wrap: wrap;
+    }
+
+    .filter-section input {
+        flex-basis: 100%;
+    }
+}
+
+/* 15. Mobile responsive */
+@media (max-width: 600px) {
+    .page-container {
+        padding: 22px 14px;
+    }
+
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-content h1 {
+        font-size: 22px;
+    }
+
+    .summary-grid {
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .summary-card h2 {
+        font-size: 22px;
+    }
+
+    .documents-container {
+        padding: 15px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+    }
+
+    .filter-section input,
+    .filter-section select {
+        width: 100%;
+    }
+}
+/* EDIT DOCUMENT MODAL */
+
+.edit-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.edit-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.edit-modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.edit-modal-content label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.edit-modal-content input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.edit-modal-content button {
+    margin-top: 18px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#updateDocumentBtn {
+    background: #6c4ce4;
+    color: white;
+}
+
+#cancelEditBtn {
+    background: #eee;
+    color: #333;
+}
+
+
+/* =================================
+   DAY 17 - VIEW DOCUMENT MODAL
+================================= */
+
+.view-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.view-modal-content {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+.view-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.view-modal-header h2 {
+    margin: 0;
+}
+
+.view-modal-header button {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.document-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.detail-item {
+    background: #f7f8fc;
+    padding: 12px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.detail-item label {
+    color: #777;
+    font-size: 13px;
+}
+
+.detail-item p {
+    font-weight: 600;
+    margin: 7px 0 0;
+}
+
+.document-preview-section {
+    margin-top: 25px;
+}
+
+.document-preview {
+    min-height: 100px;
+    border: 1px dashed #bbb;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+}
+
+#closeViewModalBottom {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.view-btn {
+    background: #e8efff;
+    color: #3159ad;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+@media (max-width: 500px) {
+    .document-details {
+        grid-template-columns: 1fr;
+    }
+}

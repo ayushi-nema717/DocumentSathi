@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocumentSathi | Your Documents, Organized</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <div>
+                    <h2>DocumentSathi</h2>
+                    <p>Your documents, organized</p>
+                </div>
+            </div>
+
+            <div class="menu-heading">MAIN MENU</div>
+
+            <nav class="navigation">
+                <a href="#" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="documents.html" class="nav-link">
+                    <span>▤</span> My Documents
+                </a>
+
+                <a href="reminders.html" class="nav-link">
+                    <span>🔔</span> Reminders
+                </a>
+
+                <a href="family.html" class="nav-link">
+                    <span>👨‍👩‍👧‍👦</span> Family Members
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+                    <div class="help-icon">?</div>
+                    <h3>Need help?</h3>
+                    <p>Apne documents manage karne mein help chahiye?</p>
+                    <a href="#">Contact Support</a>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h4>Ayushi</h4>
+                        <p>Personal Account</p>
+                    </div>
+                    <span class="profile-menu">⋮</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Good Morning, Ayushi! 👋</h1>
+                    <p>Yahan aapke sabhi important documents ka overview hai.</p>
+                </div>
+
+                <div class="topbar-actions">
+
+                    <button class="notification-button" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <a href="add-document.html" class="add-button">
+                        + Add Document
+                    </a>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE INTRODUCTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <h2>Your documents, all in one place.</h2>
+                    <p>Never miss an important renewal or expiry date.</p>
+                </div>
+
+                <div class="welcome-emoji">📁</div>
+
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Documents</span>
+                        <span class="stat-icon purple">▤</span>
+                    </div>
+
+                    <h2 id="dashboardTotal">0</h2>
+                    <p>कुल saved documents</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Active Documents</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <h2 id="dashboardActive">0</h2>
+                    <p>Currently valid</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Expiring Soon</span>
+                        <span class="stat-icon orange">◷</span>
+                    </div>
+
+                    <h2 id="dashboardUpcoming">0</h2>
+                    <p>अगले 30 दिनों में</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Expired</span>
+                        <span class="stat-icon red">!</span>
+                    </div>
+
+                    <h2 id="dashboardExpired">0</h2>
+                    <p>Needs renewal</p>
+                </div>
+
+            </section>
+
+
+            <!-- LOWER CONTENT -->
+            <section class="content-grid">
+
+
+                <!-- RECENT DOCUMENTS -->
+                <div class="panel documents-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Recent Documents</h2>
+                            <p>Aapke recently added documents</p>
+                        </div>
+
+                        <a href="documents.html" class="view-link">
+                            View All →
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>DOCUMENT</th>
+                                    <th>OWNER</th>
+                                    <th>EXPIRY DATE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody id="recentDocuments">
+
+                                <tr>
+                                    <td colspan="4">Loading documents...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RIGHT SIDE REMINDERS -->
+                <div class="panel reminders-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Upcoming Reminders</h2>
+                            <p>Renewal ke liye ready rahein</p>
+                        </div>
+
+                        <span class="reminder-count" id="dashboardReminderCount">
+                            0
+                        </span>
+
+                    </div>
+
+
+                    <!-- DYNAMIC REMINDER LIST -->
+                    <div id="dashboardReminderList">
+
+                        <p>No upcoming reminders yet.</p>
+
+                    </div>
+
+
+                    <a href="reminders.html" class="all-reminders">
+                        View all reminders →
+                    </a>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <p>© 2026 DocumentSathi. Manage smartly, live stress-free.</p>
+                <p>Made with care ❤️</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

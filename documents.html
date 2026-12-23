@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Documents | DocumentSathi</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="documents.css">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- PAGE HEADER -->
+        <header class="page-header">
+
+            <a href="index.html" class="back-link">
+                ← Back to Dashboard
+            </a>
+
+            <div class="header-content">
+                <div>
+                    <h1>My Documents</h1>
+                    <p>Apne saare important documents ek jagah manage karein.</p>
+                </div>
+
+                <a href="add-document.html" class="add-button">
+                    + Add Document
+                </a>
+            </div>
+
+        </header>
+
+
+        <!-- DOCUMENT SUMMARY -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <p>Total Documents</p>
+                <h2 id="totalDocs">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Valid Documents</p>
+                <h2 id="validDocs" class="green-text">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Expiring Soon</p>
+                <h2 id="upcomingDocs" class="orange-text">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Expired Documents</p>
+                <h2 id="expiredDocs" class="red-text">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENT LIST -->
+        <section class="documents-container">
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Documents</h2>
+                    <p>View and manage your saved documents.</p>
+                </div>
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filter-section">
+
+                <input
+    type="text"
+    placeholder="🔍 Search documents..."
+    id="searchInput"
+    aria-label="Search documents"
+>
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All Categories</option>
+                    <option value="Identity">Identity</option>
+                    <option value="Education">Education</option>
+                    <option value="Vehicle">Vehicle</option>
+                    <option value="Insurance">Insurance</option>
+                    <option value="Medical">Medical</option>
+                </select>
+
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="">All Status</option>
+                    <option value="Valid">Valid</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Expired">Expired</option>
+                </select>
+
+            </div>
+
+
+            <!-- DOCUMENT TABLE -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>DOCUMENT NAME</th>
+                            <th>CATEGORY</th>
+                            <th>OWNER</th>
+                            <th>EXPIRY DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="documentsList">
+                        <tr>
+                            <td colspan="6">Loading documents...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note" id="tableNote" aria-live="polite">
+                Loading documents...
+            </p>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 DocumentSathi. Manage smartly, live stress-free.
+        </footer>
+
+    </div>
+
+
+    <!-- EDIT DOCUMENT MODAL -->
+    <div
+        id="editModal"
+        class="edit-modal"
+        style="display: none;"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editModalTitle"
+    >
+
+        <div class="edit-modal-content">
+
+            <h2 id="editModalTitle">Edit Document</h2>
+
+            <form id="editDocumentForm">
+
+                <label for="editType">Document Type</label>
+                <input type="text" id="editType" required>
+
+                <label for="editName">Holder Name</label>
+                <input type="text" id="editName" required>
+
+                <label for="editLicence">Licence / Document Number</label>
+                <input type="text" id="editLicence">
+
+                <label for="editIssueDate">Issue Date</label>
+                <input
+                    type="text"
+                    id="editIssueDate"
+                    placeholder="DD/MM/YYYY"
+                >
+
+                <label for="editExpiryDate">Expiry Date</label>
+                <input
+                    type="text"
+                    id="editExpiryDate"
+                    placeholder="DD/MM/YYYY"
+                    required
+                >
+                <label for="editDocumentFile">Replace Uploaded Document</label>
+<input
+    type="file"
+    id="editDocumentFile"
+    accept="image/*,.pdf"
+>
+<p id="editFileMessage">Choose a new image or PDF to replace the existing file.</p>
+
+                <div class="modal-buttons">
+
+                    <button type="submit" id="updateDocumentBtn">
+                        Update Document
+                    </button>
+
+                    <button type="button" id="cancelEditBtn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+<!-- VIEW DOCUMENT MODAL -->
+
+<div id="viewModal" class="view-modal"
+     style="display: none;">
+
+    <div class="view-modal-content">
+
+        <div class="view-modal-header">
+
+            <h2>Document Details</h2>
+
+            <button
+                type="button"
+                id="closeViewModalBtn">
+                &times;
+            </button>
+            <button type="button" id="downloadDocumentBtn">
+    <i class="fas fa-download"></i> Download Document
+</button>
+
+        </div>
+
+        <div class="document-details">
+
+            <div class="detail-item">
+                <label>Document Type</label>
+                <p id="viewType">-</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Holder Name</label>
+                <p id="viewName">-</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Document Number</label>
+                <p id="viewLicence">-</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Issue Date</label>
+                <p id="viewIssueDate">-</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Expiry Date</label>
+                <p id="viewExpiryDate">-</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Status</label>
+                <p id="viewStatus">-</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Category</label>
+                <p id="viewCategory">-</p>
+            </div>
+
+        </div>
+
+        <div class="document-preview-section">
+
+            <h3>Document Preview</h3>
+
+            <div id="documentPreview"
+                 class="document-preview">
+
+                <p>No document file uploaded.</p>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="closeViewModalBottom">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+
+    <!-- JAVASCRIPT -->
+    <script src="documents.js"></script>
+
+</body>
+</html>

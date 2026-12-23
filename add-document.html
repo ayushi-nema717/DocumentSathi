@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Document Scanner - DocumentSathi</title>
+
+    <link rel="stylesheet" href="add-document.css">
+</head>
+
+<body>
+
+    <div class="scanner-container">
+
+        <h1>Smart Document Scanner</h1>
+
+        <p>Upload your document to scan it automatically.</p>
+
+        <!-- Image Upload -->
+        <input
+            type="file"
+            id="documentInput"
+            accept="image/*"
+        >
+
+        <!-- PDF Upload -->
+        <input
+            type="file"
+            id="pdfInput"
+            accept=".pdf,application/pdf"
+        >
+
+        <!-- Camera Button -->
+        <button type="button" id="cameraBtn">
+            Take Photo
+        </button>
+
+        <!-- Camera Preview -->
+        <video
+            id="cameraPreview"
+            autoplay
+            playsinline
+            style="display: none; width: 100%;">
+        </video>
+
+        <!-- Capture Button -->
+        <button
+            type="button"
+            id="captureBtn"
+            style="display: none;">
+            Capture Photo
+        </button>
+
+        <!-- Document Preview -->
+        <div id="previewContainer">
+            <p>Your document preview will appear here.</p>
+        </div>
+
+        <!-- Remove Document -->
+        <button
+            type="button"
+            id="removeImageBtn"
+            style="display: none;">
+            Remove Document
+        </button>
+
+        <!-- OCR Scan Button -->
+        <button type="button" id="scanBtn">
+            Scan Document
+        </button>
+
+        <!-- Extracted Text -->
+        <div id="ocrResult">
+            <p>Extracted text will appear here.</p>
+        </div>
+
+        <!-- Document Type Detection -->
+        <div id="documentTypeResult">
+            <h3>Detected Document Type:</h3>
+            <p id="documentType">Not detected yet</p>
+        </div>
+
+        <!-- Extracted Details -->
+        <div id="extractedDetails">
+
+            <h2>Extracted Document Details</h2>
+
+            <label for="holderName">Name:</label>
+            <input type="text" id="holderName">
+
+            <label for="dob">Date of Birth:</label>
+            <input type="text" id="dob">
+
+            <label for="gender">Gender:</label>
+            <input type="text" id="gender">
+
+            <h3>Driving Licence Details</h3>
+
+            <label for="licenceNumber">Licence Number:</label>
+            <input type="text" id="licenceNumber">
+
+            <label for="issueDate">Issue Date:</label>
+            <input type="text" id="issueDate">
+
+            <label for="expiryDate">Expiry Date:</label>
+            <input type="text" id="expiryDate">
+
+            <!-- Expiry Status -->
+            <div id="expiryStatus">
+                <h3>Document Expiry Status</h3>
+                <p id="expiryMessage">
+                    Expiry status will appear here.
+                </p>
+            </div>
+
+            <!-- Save Document Button -->
+            <button
+                type="button"
+                onclick="saveDocument()"
+                id="saveDocumentBtn">
+                Save Document
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Tesseract.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+    <script>
+    // IndexedDB Database Setup
+    const request = indexedDB.open("DocumentSathiDB", 1);
+
+    request.onupgradeneeded = function(event) {
+        const db = event.target.result;
+
+        if (!db.objectStoreNames.contains("documentFiles")) {
+            db.createObjectStore("documentFiles", {
+                keyPath: "id"
+            });
+        }
+    };
+
+    request.onsuccess = function(event) {
+        window.documentSathiDB = event.target.result;
+        console.log("DocumentSathi Database Ready!");
+    };
+
+    request.onerror = function(event) {
+        console.error("Database Error:", event.target.error);
+    };
+</script>
+
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
