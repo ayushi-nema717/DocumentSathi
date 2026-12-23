@@ -66,3 +66,8 @@ Developed as an academic minor project.
 ### Reminders
 
 ![DocumentSathi Reminders](reminders.png)
+
+
+### Family Members
+
+![DocumentSathi Family Members](family.png)
