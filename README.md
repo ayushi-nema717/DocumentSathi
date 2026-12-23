@@ -55,3 +55,7 @@ Developed as an academic minor project.
 
 ### Dashboard
 ![DocumentSathi Dashboard](dashboard.png)
+
+### Smart Document Scanner
+
+![DocumentSathi Scanner](scanner.png)
