@@ -62,3 +62,7 @@ Developed as an academic minor project.
 ### My Documents
 
 ![DocumentSathi My Documents](my-documents.png)
+
+### Reminders
+
+![DocumentSathi Reminders](reminders.png)
