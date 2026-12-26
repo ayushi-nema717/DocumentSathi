@@ -130,35 +130,17 @@
 
     <!-- Tesseract.js Library -->
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<!-- Tesseract.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
-    <script>
-    // IndexedDB Database Setup
-    const request = indexedDB.open("DocumentSathiDB", 1);
+<!-- Scanner JavaScript -->
+<script src="add-document.js"></script>
 
-    request.onupgradeneeded = function(event) {
-        const db = event.target.result;
-
-        if (!db.objectStoreNames.contains("documentFiles")) {
-            db.createObjectStore("documentFiles", {
-                keyPath: "id"
-            });
-        }
-    };
-
-    request.onsuccess = function(event) {
-        window.documentSathiDB = event.target.result;
-        console.log("DocumentSathi Database Ready!");
-    };
-
-    request.onerror = function(event) {
-        console.error("Database Error:", event.target.error);
-    };
-</script>
+<!-- Authentication -->
+<script src="auth.js"></script>
 
 
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
-
+     <script src="auth.js"></script>
 </body>
 </html>

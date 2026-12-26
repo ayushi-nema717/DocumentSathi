@@ -57,7 +57,7 @@
                 <div class="profile">
                     <div class="avatar">A</div>
                     <div>
-                        <h4>Ayushi</h4>
+                        <h4 id="profileName">Guest User</h4>
                         <p>Personal Account</p>
                     </div>
                     <span class="profile-menu">⋮</span>
@@ -75,7 +75,7 @@
             <header class="topbar">
 
                 <div>
-                    <h1>Good Morning, Ayushi! 👋</h1>
+                    <h1 id="welcomeUser">Good Morning! 👋</h1>
                     <p>Yahan aapke sabhi important documents ka overview hai.</p>
                 </div>
 
@@ -88,6 +88,10 @@
                     <a href="add-document.html" class="add-button">
                         + Add Document
                     </a>
+
+                    <button id="logoutBtn" class="logout-button">
+                        Logout
+                    </button>
 
                 </div>
 
@@ -159,7 +163,6 @@
             <!-- LOWER CONTENT -->
             <section class="content-grid">
 
-
                 <!-- RECENT DOCUMENTS -->
                 <div class="panel documents-panel">
 
@@ -190,7 +193,6 @@
                                 </tr>
                             </thead>
 
-
                             <tbody id="recentDocuments">
 
                                 <tr>
@@ -204,7 +206,6 @@
                     </div>
 
                 </div>
-
 
 
                 <!-- RIGHT SIDE REMINDERS -->
@@ -224,7 +225,6 @@
                     </div>
 
 
-                    <!-- DYNAMIC REMINDER LIST -->
                     <div id="dashboardReminderList">
 
                         <p>No upcoming reminders yet.</p>
@@ -237,7 +237,6 @@
                     </a>
 
                 </div>
-
 
             </section>
 
@@ -255,8 +254,14 @@
     </div>
 
 
+    <!-- AUTHENTICATION CHECK -->
+    <script src="auth.js"></script>
+
+    <!-- EXISTING JAVASCRIPT -->
     <!-- JAVASCRIPT -->
-    <script src="dashboard.js"></script>
+<script src="auth.js"></script>
+<script src="dashboard.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

@@ -739,3 +739,16 @@ body {
 .delete-history-btn:hover {
     background-color: #c0392b;
 }
+.logout-button {
+    padding: 12px 20px;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logout-button:hover {
+    background: #fecaca;
+}
